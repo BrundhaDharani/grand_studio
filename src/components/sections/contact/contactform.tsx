@@ -5,9 +5,9 @@ import { useState } from "react";
 
 // ====== CHANGE THESE TO YOUR REAL DETAILS ======
 const STUDIO = "Ponvizha Grand Studio";
-const WHATSAPP = "916382202583"; // country code + number, no + or spaces
-const PHONE_SHOW = "+91 63822 02583";
-const PHONE_LINK = "tel:+916382202583";
+const WHATSAPP = "9163822 02582"; // country code + number, no + or spaces
+const PHONE_SHOW = "+91  63822 02582";
+const PHONE_LINK = "tel:+9163822 02582";
 const EMAIL = "hello@ponvizhagrandstudio.com";
 const ADDRESS_1 = "123, Main Road, Palayamkottai,";
 const ADDRESS_2 = "Tirunelveli - 627002";

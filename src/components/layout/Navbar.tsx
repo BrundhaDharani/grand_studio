@@ -221,13 +221,13 @@ export default function Navbar() {
 
         {/* Phone button */}
         <a
-          href="tel:+916382202583"
+          href="tel:+9163822 02582"
           className="hidden items-center gap-2 rounded-full bg-[#e8b93a] px-5 py-2.5 text-sm font-semibold text-[#0f3d26] shadow transition-colors hover:bg-[#0f3d26] hover:text-white lg:flex"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
             <path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" />
           </svg>
-          +91 6382202583
+          +91  63822 02582
         </a>
 
         {/* Mobile menu button */}
@@ -308,10 +308,10 @@ export default function Navbar() {
             })}
           </ul>
           <a
-            href="tel:+916382202583"
+            href="tel:+9163822 02582"
             className="mt-5 block rounded-full bg-[#e8b93a] py-3 text-center font-semibold text-[#0f3d26]"
           >
-            Call +91 6382202583
+            Call +91  63822 02582
           </a>
         </div>
       )}

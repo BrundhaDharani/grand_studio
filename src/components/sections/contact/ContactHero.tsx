@@ -54,7 +54,7 @@ export default function ContactHero() {
 
           {/* White outlined button: opens the phone dialer */}
           <a
-            href="tel:+916382202583"
+            href="tel:+9163822 02582"
             className="rounded-full border border-white/70 px-7 py-3 font-semibold text-white transition hover:bg-white hover:text-[#06240f] md:px-[2vw] md:py-[0.8vw] md:text-[clamp(0.8rem,1vw,1.1rem)]"
           >
             Call Now

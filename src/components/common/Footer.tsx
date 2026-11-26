@@ -1,7 +1,7 @@
 import Link from "next/link";
 
-const PHONE_DISPLAY = "+91 6382202583";
-const PHONE_LINK = "tel:+916382202583";
+const PHONE_DISPLAY = "+91  63822 02582";
+const PHONE_LINK = "tel:+9163822 02582";
 const INSTAGRAM_URL = "https://instagram.com/ponvizha_grand_studio"; // check this username
 const INSTAGRAM_HANDLE = "@ponvizha_grand_studio";
 

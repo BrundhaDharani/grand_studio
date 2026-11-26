@@ -1,13 +1,22 @@
-export type AddOn = {
+export type Package = {
   id: string;
   name: string;
-  price: number | null; // null = On Request
+  price: number;
+  icon: string;          // 📷 👑 💎
+  badge?: string;        // "Most Popular"
+  features: string[];
+  includes?: string[];   // indha package-la ulla add-on ids
+  askUs?: string[];      // add-on illaadha, "Ask us" items
 };
 
-export type NotCovered = {
-  label: string;
-  addOnId?: string; // add-on irundha, "+ Add" button kaattum
-};
+
+  export type AddOn = {
+  id: string;
+  name: string;
+  price: number | null;
+  preview?: string; // sample video path
+};     // sample video path (optional)
+
 
 export type Service = {
   slug: string;
@@ -17,14 +26,12 @@ export type Service = {
   description: string;
   startingPrice: string;
   icon: string;
+  cardVideo?: string;    // card-la icon badhila video (optional)
   overview: string[];
   benefits: string[];
   covers: string[];
   gallery: string[];
   video: string;
-  packageName: string;
-  basePrice: number;
-  covered: string[];
-  notCovered: NotCovered[];
+  packages: Package[];
   addOns: AddOn[];
 };

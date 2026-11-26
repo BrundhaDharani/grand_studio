@@ -7,7 +7,7 @@ export type PackageItem = {
 
 export type AddOn = { name: string; price: string };
 
-export const WHATSAPP_NUMBER = "916382202583";
+export const WHATSAPP_NUMBER = "9163822 02582";
 
 export const PACKAGES_INTRO = {
   kicker: "WEDDING PHOTOGRAPHY",
