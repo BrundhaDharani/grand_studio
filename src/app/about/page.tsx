@@ -1,6 +1,5 @@
-﻿import { OurStory } from "@/components";
-import AboutHero from "@/components/sections/about/AboutHero";
-
+﻿import AboutHero from "@/components/sections/about/AboutHero";
+import OurStory from "@/components/sections/about/OurStory";
 import Team from "@/components/sections/about/OurTeam";
 
 export const metadata = {
