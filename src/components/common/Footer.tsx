@@ -1,0 +1,176 @@
+import Link from "next/link";
+
+const PHONE_DISPLAY = "+91 6382202583";
+const PHONE_LINK = "tel:+916382202583";
+const INSTAGRAM_URL = "https://instagram.com/ponvizha_grand_studio"; // check this username
+const INSTAGRAM_HANDLE = "@ponvizha_grand_studio";
+
+/* Logo (same settings as the navbar) */
+const LOGO_SRC = "/images/brand/logo.png";
+/* 1 = normal. Use 1.1 - 1.2 to zoom in if the logo has empty margin,
+   or 0.85 to zoom out if the edges of the logo are being cut. */
+const LOGO_ZOOM = 1;
+/* Set to false if logo.png already contains the studio name as text */
+const SHOW_LOGO_TEXT = true;
+
+// Fill these in if you want them shown (empty = hidden)
+const ADDRESS = "";
+const EMAIL = "";
+
+const quickLinks = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Contact", href: "/contact" },
+];
+
+const services = [
+  { name: "Wedding Photography", href: "/services#wedding-photography" },
+  { name: "Cinematic Videography", href: "/services#cinematic-film" },
+  { name: "Pre-Wedding & Outdoor Shoots", href: "/services#pre-wedding-shoot" },
+  { name: "Luxury Albums & Drone", href: "/services#albums" },
+];
+
+export default function Footer() {
+  return (
+    <footer className="relative overflow-hidden bg-[#0f3d26] text-white lg:bg-[#fdf8ef]">
+      {/* Shaped background: only on large screens (phones/tablets get plain green) */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 hidden bg-[length:100%_118%] bg-center bg-no-repeat lg:block"
+        style={{
+          backgroundImage:
+            'url("/images/Background/Dark%20Green%20Botanical%20Banner.png")',
+        }}
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-5 py-14 lg:px-24 lg:pb-14 lg:pt-20">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Brand (same circle logo as the navbar) */}
+          <div>
+            <Link
+              href="/"
+              aria-label="Ponvizha Grand Studio - Home"
+              className="flex items-center gap-3"
+            >
+              <span className="relative block h-[4.5rem] w-[4.5rem] shrink-0 overflow-hidden rounded-full border-2 border-[#e8b93a] bg-white shadow-md">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={LOGO_SRC}
+                  alt="Ponvizha Grand Studio logo"
+                  className="h-full w-full object-cover"
+                  style={{ transform: `scale(${LOGO_ZOOM})` }}
+                />
+              </span>
+
+              {SHOW_LOGO_TEXT && (
+                <span className="min-w-0 leading-tight">
+                  <span className="block font-[family-name:var(--font-tamil)] text-2xl font-semibold text-white">
+                    பொன்விழா
+                  </span>
+                  <span className="block text-sm font-semibold tracking-wide text-[#e8b93a]">
+                    GRAND STUDIO
+                  </span>
+                </span>
+              )}
+            </Link>
+
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/80">
+              Capturing your big day with timeless stories. Wedding photography,
+              cinematic films and handcrafted albums.
+            </p>
+          </div>
+
+          {/* Quick links */}
+          <div>
+            <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#e8b93a]">
+              Quick Links
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {quickLinks.map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="text-white/85 transition-colors hover:text-[#e8b93a]"
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Services */}
+          <div>
+            <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#e8b93a]">
+              Our Services
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {services.map((s) => (
+                <li key={s.name}>
+                  <Link
+                    href={s.href}
+                    className="text-white/85 transition-colors hover:text-[#e8b93a]"
+                  >
+                    {s.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#e8b93a]">
+              Get In Touch
+            </h3>
+
+            <ul className="mt-4 space-y-3 text-sm text-white/85">
+              <li>
+                <a
+                  href={PHONE_LINK}
+                  className="flex items-center gap-2 transition-colors hover:text-[#e8b93a]"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" />
+                  </svg>
+                  {PHONE_DISPLAY}
+                </a>
+              </li>
+              {EMAIL && (
+                <li>
+                  <a href={`mailto:${EMAIL}`} className="transition-colors hover:text-[#e8b93a]">
+                    {EMAIL}
+                  </a>
+                </li>
+              )}
+              {ADDRESS && <li className="max-w-[16rem] leading-relaxed">{ADDRESS}</li>}
+            </ul>
+
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#e8b93a] px-5 py-2.5 text-sm font-semibold text-[#0f3d26] transition-colors hover:bg-white"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+              {INSTAGRAM_HANDLE}
+            </a>
+          </div>
+        </div>
+
+        {/* Bottom bar */}
+        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-white/15 pt-5 text-xs text-white/70 sm:flex-row">
+          <p>&copy; 2026 Ponvizha Grand Studio. All rights reserved.</p>
+          <p>Photography &amp; Videography</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

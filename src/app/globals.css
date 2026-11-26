@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fff4d6;
+  --foreground: #0f3d26;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
+}
+
+/* ============ Golden grid, dots and stars background ============ */
+
+/* Fine grid lines (fades out toward the edges) */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(201, 154, 31, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 154, 31, 0.13) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 45%, transparent 95%);
+  mask-image: radial-gradient(ellipse at center, #000 45%, transparent 95%);
+}
+
+/* Golden dots float slowly */
+@keyframes dot-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+
+.gold-dot {
+  animation: dot-float var(--d, 8s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* Stars twinkle */
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.7) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(20deg);
+  }
+}
+
+.gold-star {
+  animation: star-twinkle var(--d, 4s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* Respect "reduce motion" settings */
+@media (prefers-reduced-motion: reduce) {
+  .gold-dot,
+  .gold-star {
+    animation: none;
+  }
+}
+
+@keyframes storyFade {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-story {
+  animation: storyFade 0.8s ease both;
+}
