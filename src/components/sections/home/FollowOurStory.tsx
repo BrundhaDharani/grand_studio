@@ -6,7 +6,7 @@ const INSTAGRAM_HANDLE = "@ponvizha_grand_studio";
 
 
 // Your widget class from Elfsight, e.g. "elfsight-app-1234abcd-...."
-const ELFSIGHT_WIDGET_CLASS = "elfsight-app-84bcc358-65ab-4b54-b557-05fc8d4b2afe";
+const ELFSIGHT_WIDGET_CLASS = "elfsight-app-95441f62-b426-4256-ad69-0e9b49be3962";
 
 export default function FollowOurStory() {
   return (
