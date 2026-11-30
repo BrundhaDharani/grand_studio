@@ -9,7 +9,7 @@ export default function Hero() {
             lg and up: full banner with the text on its empty cream area. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/aboutphotos/weddingBanner.png"
+          src="/images/aboutphotos/Wedding Banner.png"
           alt="Wedding couple photographed by Ponvizha Grand Studio"
           className="block h-64 w-full object-cover object-right sm:h-80 lg:h-auto"
         />
