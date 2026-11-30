@@ -1,16 +1,13 @@
 import Link from "next/link";
 
 const PHONE_DISPLAY = "+91  63822 02582";
-const PHONE_LINK = "tel:+9163822 02582";
+const PHONE_LINK = "tel:+916382202582";
 const INSTAGRAM_URL = "https://instagram.com/ponvizha_grand_studio"; // check this username
 const INSTAGRAM_HANDLE = "@ponvizha_grand_studio";
 
 /* Logo (same settings as the navbar) */
 const LOGO_SRC = "/images/brand/logo.png";
-/* 1 = normal. Use 1.1 - 1.2 to zoom in if the logo has empty margin,
-   or 0.85 to zoom out if the edges of the logo are being cut. */
 const LOGO_ZOOM = 1;
-/* Set to false if logo.png already contains the studio name as text */
 const SHOW_LOGO_TEXT = true;
 
 // Fill these in if you want them shown (empty = hidden)
@@ -36,7 +33,7 @@ const services = [
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden bg-[#0f3d26] text-white lg:bg-[#fdf8ef]">
-      {/* Shaped background: only on large screens (phones/tablets get plain green) */}
+      {/* Shaped background: only on large screens */}
       <div
         aria-hidden="true"
         className="absolute inset-0 hidden bg-[length:100%_118%] bg-center bg-no-repeat lg:block"
@@ -46,10 +43,12 @@ export default function Footer() {
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 py-14 lg:px-24 lg:pb-14 lg:pt-20">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Brand (same circle logo as the navbar) */}
-          <div>
+      <div className="relative z-10 mx-auto max-w-7xl px-5 py-12 lg:px-24 lg:pb-12 lg:pt-20">
+        {/* Mobile: brand full width, then links/services side by side, then contact.
+            Desktop: 4 even columns */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-x-10">
+          {/* Brand */}
+          <div className="col-span-2 lg:col-span-1">
             <Link
               href="/"
               aria-label="Ponvizha Grand Studio - Home"
@@ -77,18 +76,18 @@ export default function Footer() {
               )}
             </Link>
 
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/80">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/80">
               Capturing your big day with timeless stories. Wedding photography,
               cinematic films and handcrafted albums.
             </p>
           </div>
 
-          {/* Quick links */}
+          {/* Quick links: 2 columns inside, so it is no longer taller than the others */}
           <div>
             <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#e8b93a]">
               Quick Links
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2.5 text-sm sm:grid-cols-2 lg:grid-cols-2">
               {quickLinks.map((l) => (
                 <li key={l.href}>
                   <Link
@@ -122,7 +121,7 @@ export default function Footer() {
           </div>
 
           {/* Contact */}
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#e8b93a]">
               Get In Touch
             </h3>
@@ -165,8 +164,8 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-white/15 pt-5 text-xs text-white/70 sm:flex-row">
+        {/* Bottom bar: extra right padding on desktop so the floating buttons don't cover the text */}
+        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-white/15 pt-5 text-xs text-white/70 sm:flex-row lg:pr-20">
           <p>&copy; 2026 Ponvizha Grand Studio. All rights reserved.</p>
           <p>Photography &amp; Videography</p>
         </div>

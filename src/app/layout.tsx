@@ -29,12 +29,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
+        suppressHydrationWarning
         className={`${display.variable} ${body.variable} font-[family-name:var(--font-body)] antialiased`}
       >
         <Navbar />
         {children}
         <Footer />
-         <FloatingContact />
+        <FloatingContact />
       </body>
     </html>
   );
