@@ -13,7 +13,7 @@ export default function GalleryHero() {
           alt="Our Gallery"
           fill
           priority
-          sizes="(max-width: 1600px) 100vw, 1600px"
+          sizes="(max-width: 767px) 1px, (max-width: 1600px) 100vw, 1600px"
           className="object-cover"
         />
 
@@ -34,12 +34,12 @@ export default function GalleryHero() {
             Gallery
           </h1>
 
-         <p
-  className="text-[#fff4d6]/90"
-  style={{ fontSize: "1.2cqw", marginTop: "1cqw", lineHeight: 1.5, maxWidth: "20cqw" }}
->
-  A glimpse of the moments we&rsquo;ve captured.
-</p>
+          <p
+            className="text-[#fff4d6]/90"
+            style={{ fontSize: "1.2cqw", marginTop: "1cqw", lineHeight: 1.5, maxWidth: "20cqw" }}
+          >
+            A glimpse of the moments we&rsquo;ve captured.
+          </p>
 
           <a
             href="#gallery-grid"
@@ -63,7 +63,7 @@ export default function GalleryHero() {
             alt="Our Gallery"
             fill
             priority
-            sizes="100vw"
+            sizes="(max-width: 767px) 100vw, 1px"
             className="object-cover object-[75%_center]"
           />
         </div>

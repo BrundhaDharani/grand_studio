@@ -15,6 +15,10 @@ const links: NavLink[] = [
   { label: "Contact", href: "/contact" },
 ];
 
+/* Phone number: change it here only */
+const PHONE_HREF = "tel:+916382202582";
+const PHONE_TEXT = "+91 63822 02582";
+
 /* Logo file: public/images/brand/logo.png */
 const LOGO_SRC = "/images/brand/logo.png";
 /* 1 = normal. Use 1.1 - 1.2 to zoom in slightly if the logo has empty margin,
@@ -51,6 +55,12 @@ const panelVideos = [
 const chevron = (
   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M6 9l6 6 6-6" />
+  </svg>
+);
+
+const phoneIcon = (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" />
   </svg>
 );
 
@@ -219,29 +229,37 @@ export default function Navbar() {
           })}
         </ul>
 
-        {/* Phone button */}
+        {/* Desktop phone button */}
         <a
-          href="tel:+9163822 02582"
+          href={PHONE_HREF}
           className="hidden items-center gap-2 rounded-full bg-[#e8b93a] px-5 py-2.5 text-sm font-semibold text-[#0f3d26] shadow transition-colors hover:bg-[#0f3d26] hover:text-white lg:flex"
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" />
-          </svg>
-          +91  63822 02582
+          {phoneIcon}
+          {PHONE_TEXT}
         </a>
 
-        {/* Mobile menu button */}
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-label={open ? "Close menu" : "Open menu"}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#0f3d26] lg:hidden"
-        >
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-          </svg>
-        </button>
+        {/* Mobile: phone icon + menu button */}
+        <div className="flex shrink-0 items-center gap-2 lg:hidden">
+          <a
+            href={PHONE_HREF}
+            aria-label="Call Ponvizha Grand Studio"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e8b93a] text-[#0f3d26] shadow"
+          >
+            {phoneIcon}
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="flex h-11 w-11 items-center justify-center rounded-full text-[#0f3d26]"
+          >
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
+        </div>
       </nav>
 
       {/* Mobile menu */}
@@ -308,10 +326,10 @@ export default function Navbar() {
             })}
           </ul>
           <a
-            href="tel:+9163822 02582"
+            href={PHONE_HREF}
             className="mt-5 block rounded-full bg-[#e8b93a] py-3 text-center font-semibold text-[#0f3d26]"
           >
-            Call +91  63822 02582
+            Call {PHONE_TEXT}
           </a>
         </div>
       )}
