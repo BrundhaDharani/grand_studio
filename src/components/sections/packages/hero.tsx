@@ -25,9 +25,9 @@ export default function PackagesHero() {
       {/* Mobile: normal block on top. Desktop: absolute, in the middle cream area */}
       <div className="relative z-10 px-6 pb-6 pt-10 md:absolute md:left-[19%] md:top-[20%] md:w-[38%] md:p-0">
         {/* — OUR PACKAGES — */}
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#0f3d26] md:mb-[0.8vw] md:text-[clamp(0.65rem,0.9vw,1.05rem)]">
-          — Our Packages —
-        </p>
+       <p className="mb-5 mt-6 inline-block rounded-full bg-[#0f3d2e] px-6 py-2 text-sm font-bold uppercase tracking-[0.25em] text-[#f5d76e] shadow-md md:text-base">
+  Our Packages
+</p>
 
         {/* Big green italic heading. On desktop the size follows the screen width (vw) */}
         <h1

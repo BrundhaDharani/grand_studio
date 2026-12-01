@@ -6,38 +6,49 @@ export default function GalleryHero() {
       {/* Desktop / tablet */}
       <div
         className="relative mx-auto hidden w-full max-w-[1600px] md:block"
-        style={{ aspectRatio: "1536 / 512", containerType: "inline-size" }}
+        style={{ aspectRatio: "1685 / 576", containerType: "inline-size" }}
       >
         <Image
           src="/images/gallery%20img/gallaryimg.png"
           alt="Our Gallery"
           fill
           priority
-          sizes="100vw"
+          sizes="(max-width: 1600px) 100vw, 1600px"
           className="object-cover"
         />
 
-        <div className="absolute" style={{ left: "6%", top: "16%", width: "38%" }}>
+        {/* Text sits on the dark green area, so colours are light */}
+        <div className="absolute" style={{ left: "12%", top: "24%", width: "24%" }}>
           <p
-            className="font-semibold uppercase text-[#0b3d2e]"
-            style={{ fontSize: "1.2cqw", letterSpacing: "0.35em" }}
+            className="font-semibold uppercase text-[#f5d76e]"
+            style={{ fontSize: "1.1cqw", letterSpacing: "0.35em" }}
           >
-            <span className="text-[#b8860b]">—</span> Our{" "}
-            <span className="text-[#b8860b]">—</span>
+            <span className="text-[#d4a62a]">—</span> Our{" "}
+            <span className="text-[#d4a62a]">—</span>
           </p>
+
           <h1
-            className="font-serif font-bold italic leading-none text-[#0b3d2e]"
-            style={{ fontSize: "7cqw", marginTop: "0.5cqw" }}
+            className="font-serif font-bold italic leading-none text-[#fff4d6]"
+            style={{ fontSize: "5cqw", marginTop: "0.5cqw" }}
           >
             Gallery
           </h1>
-          <p className="text-[#0b3d2e]" style={{ fontSize: "1.6cqw", marginTop: "1cqw" }}>
-            A glimpse of the moments we&rsquo;ve captured.
-          </p>
+
+         <p
+  className="text-[#fff4d6]/90"
+  style={{ fontSize: "1.2cqw", marginTop: "1cqw", lineHeight: 1.5, maxWidth: "20cqw" }}
+>
+  A glimpse of the moments we&rsquo;ve captured.
+</p>
+
           <a
             href="#gallery-grid"
-            className="inline-flex items-center gap-2 rounded-full border-2 border-[#d4a62a] bg-[#0b3d2e] font-semibold text-white transition hover:bg-[#0f5a43]"
-            style={{ fontSize: "1.4cqw", marginTop: "1.6cqw", padding: "0.9cqw 2.2cqw" }}
+            className="inline-flex items-center gap-2 rounded-full border-2 border-[#d4a62a] bg-[#d4a62a] font-semibold text-[#0b3d2e] transition hover:bg-[#f5d76e]"
+            style={{
+              fontSize: "1.2cqw",
+              marginTop: "1.6cqw",
+              padding: "0.7cqw 1.8cqw",
+            }}
           >
             Explore the Collection →
           </a>
@@ -56,6 +67,7 @@ export default function GalleryHero() {
             className="object-cover object-[75%_center]"
           />
         </div>
+
         <div className="px-5 py-8 text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#0b3d2e]">
             <span className="text-[#b8860b]">—</span> Our{" "}

@@ -71,13 +71,16 @@ export default function PackagePlanner({ service }: { service: Service }) {
                 }`}
               >
                 <input
-                  type="radio"
-                  name="package"
-                  value={p.id}
-                  checked={checked}
-                  onChange={() => setPkgId(p.id)}
-                  className="sr-only"
-                />
+  type="radio"
+  name="package"
+  value={p.id}
+  checked={checked}
+  onChange={() => {
+    setPkgId(p.id);
+    setAddOnIds([]);
+  }}
+  className="sr-only"
+/>
                 {/* radio circle */}
                 <span
                   className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 ${
