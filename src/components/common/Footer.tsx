@@ -1,9 +1,13 @@
 import Link from "next/link";
 
-const PHONE_DISPLAY = "+91  63822 02582";
+const PHONE_DISPLAY = "+91 63822 02582";
 const PHONE_LINK = "tel:+916382202582";
-const INSTAGRAM_URL = "https://instagram.com/ponvizha_grand_studio"; // check this username
+const INSTAGRAM_URL = "https://www.instagram.com/ponvizha_grand_studio/";
 const INSTAGRAM_HANDLE = "@ponvizha_grand_studio";
+
+/* Developer credit (bottom of the footer) */
+const DEVELOPER_NAME = "JAAZ DIGITAL";
+const DEVELOPER_URL = "https://jaazdigital.com/";
 
 /* Logo (same settings as the navbar) */
 const LOGO_SRC = "/images/brand/logo.png";
@@ -82,12 +86,12 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Quick links: 2 columns inside, so it is no longer taller than the others */}
-          <div>
+          {/* Quick links: single column, moved right on desktop */}
+          <div className="lg:pl-24">
             <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#e8b93a]">
               Quick Links
             </h3>
-            <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2.5 text-sm sm:grid-cols-2 lg:grid-cols-2">
+            <ul className="mt-4 space-y-2 text-sm">
               {quickLinks.map((l) => (
                 <li key={l.href}>
                   <Link
@@ -165,9 +169,19 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar: extra right padding on desktop so the floating buttons don't cover the text */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-white/15 pt-5 text-xs text-white/70 sm:flex-row lg:pr-20">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/15 pt-5 text-center text-xs text-white/70 sm:flex-row lg:pr-20">
           <p>&copy; 2026 Ponvizha Grand Studio. All rights reserved.</p>
-          <p>Photography &amp; Videography</p>
+          <p>
+            Designed &amp; Developed by{" "}
+            <a
+              href={DEVELOPER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-[#ff7a00] underline-offset-4 transition-colors hover:text-[#ff9a3d] hover:underline"
+            >
+              {DEVELOPER_NAME}
+            </a>
+          </p>
         </div>
       </div>
     </footer>

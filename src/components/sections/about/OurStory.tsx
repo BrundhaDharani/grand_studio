@@ -1,17 +1,18 @@
 ﻿import CountUp from "@/components/common/CountUp";
 
-// %20 is the space in "studio banner.png"
-const BANNER = "/images/aboutphotos/studio%20banner.png";
+// File name is "studio banne.png" (%20 is the space)
+const BANNER = "/images/aboutphotos/studio%20banne.png";
 
 const STORY =
   "Ponvizha Grand Studio began with a simple vision \u2014 to capture life\u2019s most beautiful moments with creativity, care, and a cinematic touch. What started as a passion for photography has now grown into a trusted brand for weddings, events, and premium albums.";
 
-// Replace these with your real numbers
+// Replace these with your real numbers.
+// "x" is the position under each icon in the banner (desktop)
 const STATS = [
-  { icon: "camera", value: "500+", label: "Events Covered" },
-  { icon: "people", value: "300+", label: "Happy Clients" },
-  { icon: "calendar", value: "10+", label: "Years of Experience" },
-  { icon: "award", value: "100%", label: "Client Satisfaction" },
+  { icon: "camera", value: "500+", label: "Events Covered", x: "37.2%" },
+  { icon: "people", value: "300+", label: "Happy Clients", x: "53.8%" },
+  { icon: "calendar", value: "10+", label: "Years of Experience", x: "71.2%" },
+  { icon: "award", value: "100%", label: "Client Satisfaction", x: "89.2%" },
 ] as const;
 
 const ICONS: Record<string, React.ReactNode> = {
@@ -46,60 +47,66 @@ const ICONS: Record<string, React.ReactNode> = {
 export default function StudioHighlights() {
   return (
     <section className="bg-[#fdf6e8]">
-      <div className="relative mx-auto max-w-[1600px]">
-        {/* Desktop: the full banner */}
+      {/* ---------- DESKTOP (lg and up) ---------- */}
+      <div
+        className="relative mx-auto hidden max-w-[1600px] lg:block"
+        style={{ containerType: "inline-size" }}
+      >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={BANNER}
           alt="Ponvizha Grand Studio photography studio"
-          className="hidden h-auto w-full lg:block"
+          className="block h-auto w-full"
         />
 
-        {/* Phone/tablet: show only the framed studio photo */}
-        <div className="relative mx-auto aspect-[2.45/1] w-full max-w-2xl overflow-hidden sm:mt-6 sm:rounded-3xl lg:hidden">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={BANNER}
-            alt="Ponvizha Grand Studio photography studio"
-            className="absolute -left-[1%] -top-[5%] w-[202%] max-w-none"
-          />
-        </div>
-
-        {/* ---------- DESKTOP (lg and up): text on the cream area ---------- */}
-        <div className="hidden lg:absolute lg:left-[54%] lg:right-[15%] lg:top-[11%] lg:block">
-          <h2 className="font-[family-name:var(--font-display)] text-[clamp(1.4rem,2.6vw,3.2rem)] font-bold leading-tight text-[#0f3d26]">
+        {/* Story: right side of the gold line */}
+        <div className="absolute left-[57%] right-[8%] top-[8%] flex h-[53%] flex-col justify-center">
+          <h2 className="font-[family-name:var(--font-display)] text-[2.8cqw] font-bold leading-tight text-[#0f3d26]">
             Our Story
           </h2>
-          <p className="mt-[0.9vw] text-[clamp(0.68rem,1.1vw,1.4rem)] leading-[1.6] text-[#0f3d26]/85">
+          <p className="mt-[0.8cqw] text-[1.15cqw] leading-[1.65] text-[#0f3d26]/90">
             {STORY}
           </p>
         </div>
 
-        {/* "Our Experience in Numbers" on the empty green area (left) */}
-        <div className="hidden lg:absolute lg:bottom-[4%] lg:left-[9%] lg:top-[66%] lg:flex lg:w-[21%] lg:flex-col lg:items-center lg:justify-center lg:text-center">
-          <span className="font-[family-name:var(--font-display)] text-[clamp(0.85rem,1.6vw,2rem)] font-bold leading-tight text-white">
+        {/* Heading inside the green badge */}
+        <div className="absolute left-[8%] top-[66%] flex h-[30%] w-[14.8%] items-center justify-center text-center">
+          <h3 className="font-[family-name:var(--font-display)] text-[1.4cqw] font-bold leading-snug text-white">
             Our Experience
             <br />
-            in Numbers
-          </span>
+            <span className="text-[#f3d27a]">in Numbers</span>
+          </h3>
         </div>
 
-        {/* Animated numbers under the icons that are already in the image */}
-        <div className="hidden lg:absolute lg:bottom-[3%] lg:left-[30.5%] lg:right-[1%] lg:top-[81%] lg:grid lg:grid-cols-4">
-          {STATS.map((s, i) => (
-            <div key={s.label} className="flex flex-col items-center justify-start text-center">
-              <span className="font-[family-name:var(--font-display)] text-[clamp(0.95rem,1.8vw,2.2rem)] font-bold leading-none text-white">
-                <CountUp value={s.value} delay={i * 150} />
-              </span>
-              <span className="mt-[0.3vw] text-[clamp(0.5rem,0.8vw,1rem)] font-medium text-[#f3d27a]">
-                {s.label}
-              </span>
-            </div>
-          ))}
-        </div>
+        {/* Numbers under the icons */}
+        {STATS.map((s, i) => (
+          <div
+            key={s.label}
+            className="absolute top-[80.5%] flex w-[16%] -translate-x-1/2 flex-col items-center text-center"
+            style={{ left: s.x }}
+          >
+            <span className="font-[family-name:var(--font-display)] text-[1.8cqw] font-bold leading-none text-[#0f3d26]">
+              <CountUp value={s.value} delay={i * 150} />
+            </span>
+            <span className="mt-[0.3cqw] text-[0.9cqw] font-bold leading-tight text-[#7a5a0a]">
+              {s.label}
+            </span>
+          </div>
+        ))}
       </div>
+
       {/* ---------- PHONE / TABLET (below lg) ---------- */}
       <div className="lg:hidden">
+        {/* Only the framed studio photo */}
+        <div className="relative mx-auto aspect-[2.62/1] w-full max-w-2xl overflow-hidden sm:mt-6 sm:rounded-3xl">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={BANNER}
+            alt="Ponvizha Grand Studio photography studio"
+            className="absolute -top-[6%] left-0 w-[192%] max-w-none"
+          />
+        </div>
+
         {/* Story */}
         <div className="px-5 pb-10 pt-8 text-center sm:px-10">
           <h2 className="font-[family-name:var(--font-display)] text-4xl font-bold text-[#0f3d26] sm:text-5xl">
