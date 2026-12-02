@@ -1,5 +1,12 @@
 import Image from "next/image";
 
+// Actual file: public/images/gallery img/imaes-banner.png
+// (space in folder name = %20)
+const BANNER_SRC = "/images/gallery%20img/imaes-banner.png";
+
+// Change this one line to update the paragraph on desktop and mobile
+const TAGLINE = "A glimpse of the moments we’ve captured.";
+
 export default function GalleryHero() {
   return (
     <section className="w-full bg-[#fff4d6]">
@@ -9,7 +16,7 @@ export default function GalleryHero() {
         style={{ aspectRatio: "1685 / 576", containerType: "inline-size" }}
       >
         <Image
-          src="/images/gallery%20img/gallaryimg.png"
+          src={BANNER_SRC}
           alt="Our Gallery"
           fill
           priority
@@ -35,10 +42,15 @@ export default function GalleryHero() {
           </h1>
 
           <p
-            className="text-[#fff4d6]/90"
-            style={{ fontSize: "1.2cqw", marginTop: "1cqw", lineHeight: 1.5, maxWidth: "20cqw" }}
+            className="text-white"
+            style={{
+              fontSize: "1.3cqw",
+              marginTop: "1cqw",
+              lineHeight: 1.5,
+              maxWidth: "24cqw",
+            }}
           >
-            A glimpse of the moments we&rsquo;ve captured.
+            {TAGLINE}
           </p>
 
           <a
@@ -59,7 +71,7 @@ export default function GalleryHero() {
       <div className="md:hidden">
         <div className="relative h-[240px] w-full">
           <Image
-            src="/images/gallery%20img/gallaryimg.png"
+            src={BANNER_SRC}
             alt="Our Gallery"
             fill
             priority
@@ -76,9 +88,7 @@ export default function GalleryHero() {
           <h1 className="mt-1 font-serif text-5xl font-bold italic text-[#0b3d2e]">
             Gallery
           </h1>
-          <p className="mt-2 text-[#0b3d2e]">
-            A glimpse of the moments we&rsquo;ve captured.
-          </p>
+          <p className="mt-2 text-[#0b3d2e]">{TAGLINE}</p>
           <a
             href="#gallery-grid"
             className="mt-5 inline-block rounded-full bg-[#0b3d2e] px-7 py-3 font-semibold text-white"
