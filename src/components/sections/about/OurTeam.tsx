@@ -1,8 +1,8 @@
 const TEAM = [
-  { name: "Team Member 01", role: "Lead Photographer", left: "26.4%" },
-  { name: "Team Member 02", role: "Cinematographer", left: "45.2%" },
-  { name: "Team Member 03", role: "Photo & Video Editor", left: "63.9%" },
-  { name: "Team Member 04", role: "Album Designer", left: "83.5%" },
+  { role: "Lead Photographer", left: "26.4%" },
+  { role: "Cinematographer", left: "45.2%" },
+  { role: "Photo & Video Editor", left: "63.9%" },
+  { role: "Album Designer", left: "83.5%" },
 ];
 
 export default function Team() {
@@ -77,37 +77,27 @@ export default function Team() {
             </p>
           </div>
 
-          {/* Team pills */}
+          {/* Team pills: role only, highlighted */}
           {TEAM.map((m) => (
             <div
-              key={m.name}
-              className="absolute flex flex-col items-center justify-center text-center"
+              key={m.role}
+              className="absolute flex items-center justify-center text-center"
               style={{
                 left: m.left,
                 top: "70.5%",
                 height: "6%",
                 width: "12.3%",
-                padding: "0 0.4cqw",
+                padding: "0 0.3cqw",
               }}
             >
               <span
-                className="w-full truncate font-[family-name:var(--font-body)] font-extrabold uppercase"
+                className="whitespace-nowrap font-[family-name:var(--font-body)] font-extrabold"
                 style={{
                   color: "#0f3d26",
-                  fontSize: "0.85cqw",
-                  lineHeight: 1.15,
-                  letterSpacing: "0.04em",
-                }}
-              >
-                {m.name}
-              </span>
-              <span
-                className="w-full truncate font-[family-name:var(--font-body)] font-medium"
-                style={{
-                  color: "#2b1f05",
-                  fontSize: "0.58cqw",
-                  lineHeight: 1.15,
-                  marginTop: "0.15cqw",
+                  fontSize: "0.95cqw",
+                  lineHeight: 1.2,
+                  letterSpacing: "0.02em",
+                  textShadow: "0 1px 0 rgba(224,176,74,0.45)",
                 }}
               >
                 {m.role}

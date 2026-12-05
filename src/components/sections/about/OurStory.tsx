@@ -2,9 +2,28 @@
 
 // File name is "studio banne.png" (%20 is the space)
 const BANNER = "/images/aboutphotos/studio%20banne.png";
+const LOGO_SRC = "/images/brand/logo.png";
 
-const STORY =
-  "Ponvizha Grand Studio began with a simple vision \u2014 to capture life\u2019s most beautiful moments with creativity, care, and a cinematic touch. What started as a passion for photography has now grown into a trusted brand for weddings, events, and premium albums.";
+// Highlighted words are wrapped in <Mark>
+function Mark({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="rounded-sm bg-gradient-to-t from-[#f3d27a]/70 to-transparent px-[0.15em] font-bold text-[#0f3d26]">
+      {children}
+    </span>
+  );
+}
+
+const STORY = (
+  <>
+    Ponvizha Grand Studio began with a simple vision &mdash; to capture{" "}
+    <Mark>life&rsquo;s most beautiful moments</Mark> with creativity, care, and a{" "}
+    <Mark>cinematic touch</Mark>. What started as a passion for photography has
+    now grown into a trusted brand for{" "}
+    <Mark>weddings, events, and premium albums</Mark>.
+  </>
+);
+
+const CHIPS = ["Weddings", "Cinematic Films", "Premium Albums", "Drone Shots"];
 
 // Replace these with your real numbers.
 // "x" is the position under each icon in the banner (desktop)
@@ -60,13 +79,75 @@ export default function StudioHighlights() {
         />
 
         {/* Story: right side of the gold line */}
-        <div className="absolute left-[57%] right-[8%] top-[8%] flex h-[53%] flex-col justify-center">
-          <h2 className="font-[family-name:var(--font-display)] text-[2.8cqw] font-bold leading-tight text-[#0f3d26]">
-            Our Story
-          </h2>
-          <p className="mt-[0.8cqw] text-[1.15cqw] leading-[1.65] text-[#0f3d26]/90">
+        <div className="absolute left-[57%] right-[7%] top-[6%] flex h-[56%] flex-col justify-center">
+          {/* Sparkle decorations */}
+          <span
+            aria-hidden="true"
+            className="absolute right-[2%] top-[2%] text-[#e3b341]"
+            style={{ fontSize: "1.8cqw" }}
+          >
+            ✦
+          </span>
+          <span
+            aria-hidden="true"
+            className="absolute right-[12%] top-[10%] text-[#f3d27a]"
+            style={{ fontSize: "0.9cqw" }}
+          >
+            ✦
+          </span>
+
+          {/* Eyebrow: stars */}
+          <p
+            className="flex items-center font-semibold uppercase text-[#b8860b]"
+            style={{ fontSize: "0.8cqw", letterSpacing: "0.22em", gap: "0.6cqw" }}
+          >
+            <span className="text-[#e3b341]" style={{ letterSpacing: "0.15em" }}>
+              ★★★★★
+            </span>
+            Our Journey
+          </p>
+
+          {/* Logo + heading */}
+          <div className="flex items-center" style={{ gap: "1.1cqw", marginTop: "0.7cqw" }}>
+            <span
+              className="relative block shrink-0 overflow-hidden rounded-full border-2 border-[#e3b341] bg-white shadow-lg ring-4 ring-[#f3d27a]/40"
+              style={{ width: "4.2cqw", height: "4.2cqw" }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={LOGO_SRC} alt="Ponvizha Grand Studio logo" className="h-full w-full object-cover" />
+            </span>
+            <h2
+              className="font-[family-name:var(--font-display)] font-bold leading-tight text-[#0f3d26]"
+              style={{ fontSize: "2.8cqw" }}
+            >
+              Our Story
+            </h2>
+          </div>
+
+          {/* Gold divider with diamond */}
+          <div className="flex items-center" style={{ gap: "0.6cqw", margin: "1cqw 0" }} aria-hidden="true">
+            <span className="h-px flex-1 bg-gradient-to-r from-[#c99a1f] to-transparent" />
+            <span className="rotate-45 bg-[#e3b341]" style={{ width: "0.6cqw", height: "0.6cqw" }} />
+            <span className="h-px w-[3cqw] bg-gradient-to-l from-[#c99a1f] to-transparent" />
+          </div>
+
+          {/* Story text with highlights */}
+          <p className="leading-[1.7] text-[#0f3d26]/90" style={{ fontSize: "1.1cqw" }}>
             {STORY}
           </p>
+
+          {/* Chips */}
+          <div className="flex flex-wrap" style={{ gap: "0.6cqw", marginTop: "1.2cqw" }}>
+            {CHIPS.map((c) => (
+              <span
+                key={c}
+                className="rounded-full border border-[#e3b341] bg-[#fff8e7] font-semibold text-[#0f3d26] shadow-sm"
+                style={{ fontSize: "0.85cqw", padding: "0.35cqw 1cqw" }}
+              >
+                <span className="text-[#c99a1f]">✦</span> {c}
+              </span>
+            ))}
+          </div>
         </div>
 
         {/* Heading inside the green badge */}
@@ -109,7 +190,19 @@ export default function StudioHighlights() {
 
         {/* Story */}
         <div className="px-5 pb-10 pt-8 text-center sm:px-10">
-          <h2 className="font-[family-name:var(--font-display)] text-4xl font-bold text-[#0f3d26] sm:text-5xl">
+          {/* Logo */}
+          <span className="mx-auto block h-16 w-16 overflow-hidden rounded-full border-2 border-[#e3b341] bg-white shadow-lg ring-4 ring-[#f3d27a]/40">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={LOGO_SRC} alt="Ponvizha Grand Studio logo" className="h-full w-full object-cover" />
+          </span>
+
+          {/* Stars */}
+          <p className="mt-4 text-sm font-semibold uppercase tracking-[0.22em] text-[#b8860b]">
+            <span className="mr-2 tracking-[0.15em] text-[#e3b341]">★★★★★</span>
+            Our Journey
+          </p>
+
+          <h2 className="mt-2 font-[family-name:var(--font-display)] text-4xl font-bold text-[#0f3d26] sm:text-5xl">
             Our Story
           </h2>
 
@@ -123,6 +216,18 @@ export default function StudioHighlights() {
           <p className="mx-auto mt-5 max-w-xl text-[17px] font-medium leading-8 text-[#08301d] sm:text-lg">
             {STORY}
           </p>
+
+          {/* Chips */}
+          <div className="mx-auto mt-6 flex max-w-xl flex-wrap justify-center gap-2">
+            {CHIPS.map((c) => (
+              <span
+                key={c}
+                className="rounded-full border border-[#e3b341] bg-[#fff8e7] px-4 py-1.5 text-sm font-semibold text-[#0f3d26] shadow-sm"
+              >
+                <span className="text-[#c99a1f]">✦</span> {c}
+              </span>
+            ))}
+          </div>
         </div>
 
         {/* Numbers */}

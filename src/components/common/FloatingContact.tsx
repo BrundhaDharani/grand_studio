@@ -1,5 +1,5 @@
-const WHATSAPP = "9163822 02582";
-const PHONE = "+91  63822 02582";
+const WHATSAPP = "916382202582";
+const PHONE = "+91 63822 02582";
 const EMAIL = "hello@ponvizhagrandstudio.com";
 
 const msg = encodeURIComponent(

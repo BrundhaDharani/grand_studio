@@ -28,10 +28,10 @@ const quickLinks = [
 ];
 
 const services = [
-  { name: "Wedding Photography", href: "/services#wedding-photography" },
-  { name: "Cinematic Videography", href: "/services#cinematic-film" },
-  { name: "Pre-Wedding & Outdoor Shoots", href: "/services#pre-wedding-shoot" },
-  { name: "Luxury Albums & Drone", href: "/services#albums" },
+  { name: "Wedding Photography", href: "/services/wedding" },
+  { name: "Cinematic Videography", href: "/services/cinematic" },
+  { name: "Pre-Wedding & Outdoor Shoots", href: "/services/prewedding" },
+  { name: "Luxury Albums & Drone", href: "/services/albums" },
 ];
 
 export default function Footer() {
@@ -86,8 +86,8 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Quick links: single column, moved right on desktop */}
-          <div className="lg:pl-24">
+          {/* Quick links: centered on desktop */}
+          <div className="lg:text-center">
             <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#e8b93a]">
               Quick Links
             </h3>

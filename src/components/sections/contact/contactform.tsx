@@ -5,14 +5,15 @@ import { useState } from "react";
 
 // ====== CHANGE THESE TO YOUR REAL DETAILS ======
 const STUDIO = "Ponvizha Grand Studio";
-const WHATSAPP = "9163822 02582"; // country code + number, no + or spaces
-const PHONE_SHOW = "+91  63822 02582";
-const PHONE_LINK = "tel:+9163822 02582";
-const EMAIL = "hello@ponvizhagrandstudio.com";
+const WHATSAPP = "916382202582"; // country code + number, no + or spaces
+const PHONE_SHOW = "+91 63822 02582";
+const PHONE_LINK = "tel:+916382202582";
+const EMAIL = "ponvizhagrandstudio@gmail.com";
 const ADDRESS_1 = "123, Main Road, Palayamkottai,";
 const ADDRESS_2 = "Tirunelveli - 627002";
 const MAP_LINK =
   "https://www.google.com/maps/search/?api=1&query=Tirunelveli%2C%20Tamil%20Nadu";
+const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "";
 // ===============================================
 
 /* ---------- small icons ---------- */
@@ -71,30 +72,57 @@ const info = [
 const inputBox =
   "w-full rounded-full bg-[#fffaf0] py-3.5 pl-12 pr-5 text-[15px] text-[#0b3d2e] placeholder:text-[#0b3d2e]/55 outline-none ring-2 ring-transparent transition focus:ring-[#e6c36a]";
 
-export default function ContactForm() {
-  const [sent, setSent] = useState(false);
+type Status = "idle" | "sending" | "sent" | "error";
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+export default function ContactForm() {
+  const [status, setStatus] = useState<Status>("idle");
+  const [errorMsg, setErrorMsg] = useState("");
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const form = e.currentTarget;
+    const form = e.currentTarget; // await-ku munnadi eduthukkanum
     const f = new FormData(form);
 
-    const text =
-      `Hello ${STUDIO},\n` +
-      `Name: ${f.get("name")}\n` +
-      `Phone: ${f.get("phone")}\n` +
-      `Email: ${f.get("email") || "-"}\n` +
-      `Message: ${f.get("message")}`;
+    // spam trap (bots mattum idha fill pannum)
+    if (f.get("botcheck")) return;
 
-    window.open(
-      `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
+    if (!WEB3FORMS_KEY) {
+      setStatus("error");
+      setErrorMsg("Email service is not set up yet. Please call or WhatsApp us.");
+      return;
+    }
 
-    form.reset();
-    setSent(true);
-    setTimeout(() => setSent(false), 3500);
+    setStatus("sending");
+    setErrorMsg("");
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `New enquiry from ${f.get("name")} - ${STUDIO}`,
+          from_name: STUDIO,
+          name: f.get("name"),
+          phone: f.get("phone"),
+          email: f.get("email") || undefined, // reply-to
+          message: f.get("message"),
+        }),
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        form.reset();
+        setStatus("sent");
+        setTimeout(() => setStatus("idle"), 5000);
+      } else {
+        setStatus("error");
+        setErrorMsg(data.message || "Something went wrong. Please try again.");
+      }
+    } catch {
+      setStatus("error");
+      setErrorMsg("Network error. Please check your internet and try again.");
+    }
   }
 
   return (
@@ -118,12 +146,10 @@ export default function ContactForm() {
                   rel={label === "Visit Us" ? "noopener noreferrer" : undefined}
                   className="group flex items-center gap-4 py-4"
                 >
-                  {/* icon tile */}
                   <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-[#d4a62a] bg-gradient-to-b from-[#0f5a3f] to-[#06301f] text-[#f3d27a] shadow-[0_6px_14px_rgba(11,61,46,0.35)] transition group-hover:scale-105 sm:h-16 sm:w-16">
                     <Icon className="h-7 w-7 sm:h-8 sm:w-8" />
                   </span>
 
-                  {/* text */}
                   <span>
                     <span className="block text-lg font-bold text-[#0b3d2e] sm:text-xl">
                       {label}
@@ -139,7 +165,6 @@ export default function ContactForm() {
                   </span>
                 </a>
 
-                {/* gold divider */}
                 {i < info.length - 1 && (
                   <div className="ml-[72px] h-px bg-gradient-to-r from-[#d4a62a] to-transparent sm:ml-20" />
                 )}
@@ -153,7 +178,6 @@ export default function ContactForm() {
 
         {/* ============ RIGHT: Send us a Message ============ */}
         <div className="relative mt-4 rounded-[32px] bg-gradient-to-br from-[#f6d36b] via-[#b8862b] to-[#f6d36b] p-[3px] shadow-[0_18px_40px_rgba(70,45,0,0.3)] lg:mt-0">
-          {/* envelope badge */}
           <div className="absolute -top-6 left-1/2 z-10 flex h-12 w-16 -translate-x-1/2 items-center justify-center rounded-xl bg-gradient-to-b from-[#f8dc82] to-[#d4a62a] text-[#0b3d2e] shadow-md">
             <MailIcon className="h-6 w-6" />
             <span className="absolute -bottom-1.5 h-3 w-3 rotate-45 bg-[#d4a62a]" />
@@ -167,21 +191,22 @@ export default function ContactForm() {
               Send us a Message
             </h3>
 
+            {/* spam trap: user-ku theriyaadhu */}
+            <input
+              type="checkbox"
+              name="botcheck"
+              className="hidden"
+              tabIndex={-1}
+              autoComplete="off"
+            />
+
             <div className="mt-7 grid gap-4 sm:grid-cols-2">
-              {/* Name */}
               <label className="relative block">
                 <span className="sr-only">Your Name</span>
                 <UserIcon className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#0b3d2e]" />
-                <input
-                  name="name"
-                  required
-                  autoComplete="name"
-                  placeholder="Your Name"
-                  className={inputBox}
-                />
+                <input name="name" required autoComplete="name" placeholder="Your Name" className={inputBox} />
               </label>
 
-              {/* Phone */}
               <label className="relative block">
                 <span className="sr-only">Phone Number</span>
                 <PhoneIcon className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#0b3d2e]" />
@@ -190,25 +215,18 @@ export default function ContactForm() {
                   type="tel"
                   required
                   autoComplete="tel"
+                  inputMode="numeric"
                   placeholder="Phone Number"
                   className={inputBox}
                 />
               </label>
 
-              {/* Email */}
               <label className="relative block sm:col-span-2">
                 <span className="sr-only">Email Address</span>
                 <MailIcon className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#0b3d2e]" />
-                <input
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  placeholder="Email Address"
-                  className={inputBox}
-                />
+                <input name="email" type="email" autoComplete="email" placeholder="Email Address (optional)" className={inputBox} />
               </label>
 
-              {/* Message */}
               <label className="relative block sm:col-span-2">
                 <span className="sr-only">Your Message</span>
                 <ChatIcon className="pointer-events-none absolute left-4 top-4 h-5 w-5 text-[#0b3d2e]" />
@@ -222,19 +240,41 @@ export default function ContactForm() {
               </label>
             </div>
 
+            {/* Status messages */}
+            {status === "sent" && (
+              <p className="mt-5 rounded-2xl bg-[#25D366]/15 px-4 py-3 text-center text-sm font-semibold text-[#c8f5d6]">
+                ✓ Thank you! Your message has been sent. We will contact you soon.
+              </p>
+            )}
+            {status === "error" && (
+              <p className="mt-5 rounded-2xl bg-[#c0553f]/20 px-4 py-3 text-center text-sm font-semibold text-[#ffd9d0]">
+                {errorMsg}
+              </p>
+            )}
+
             {/* Send button */}
             <div className="mt-6 flex justify-center">
               <button
                 type="submit"
-                className="inline-flex items-center gap-3 rounded-full bg-gradient-to-b from-[#f8dc82] to-[#d4a62a] px-10 py-3.5 text-base font-bold text-[#0b3d2e] shadow-[0_8px_18px_rgba(0,0,0,0.3)] transition hover:scale-[1.03] hover:brightness-105 active:scale-95"
+                disabled={status === "sending"}
+                className="inline-flex items-center gap-3 rounded-full bg-gradient-to-b from-[#f8dc82] to-[#d4a62a] px-10 py-3.5 text-base font-bold text-[#0b3d2e] shadow-[0_8px_18px_rgba(0,0,0,0.3)] transition hover:scale-[1.03] hover:brightness-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-70"
               >
-                {sent ? "Sent ✓" : "Send Message"}
-                {!sent && <ArrowIcon className="h-5 w-5" />}
+                {status === "sending" ? "Sending..." : status === "sent" ? "Sent ✓" : "Send Message"}
+                {status === "idle" && <ArrowIcon className="h-5 w-5" />}
               </button>
             </div>
 
-            <p className="mt-3 text-center text-xs text-[#fff4d6]/70">
-              Your message opens in WhatsApp so we can reply quickly.
+            {/* WhatsApp option */}
+            <p className="mt-4 text-center text-xs text-[#f3d27a]/80">
+              Prefer chat?{" "}
+              <a
+                href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hello ${STUDIO}, I would like to enquire.`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-[#f3d27a] underline underline-offset-4"
+              >
+                Message us on WhatsApp
+              </a>
             </p>
           </form>
         </div>
