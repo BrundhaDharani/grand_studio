@@ -1,2 +1,2 @@
-﻿export { default as ContactForm } from "./contactform";
+﻿export { default as ContactForm } from "./ContactForm";
 export { default as ContactHighlights } from "./highlights";

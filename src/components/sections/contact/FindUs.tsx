@@ -1,9 +1,11 @@
 // src/components/sections/contact/FindUs.tsx
 
 // ====== CHANGE THESE TO YOUR REAL DETAILS ======
-const ADDRESS_LINE_1 = "123, Main Road, Palayamkottai,";
-const ADDRESS_LINE_2 = "Tirunelveli - 627002";
-const MAP_QUERY = "Tirunelveli, Tamil Nadu"; // or your exact studio name + address
+const ADDRESS_LINE_1 = "4/95 South Street, Vazhaithottam,";
+const ADDRESS_LINE_2 = "Thisyenvelai, Tirunelveli - 627 657";
+// The map is built from the address above, so you only edit the address once.
+// If Google shows the wrong place, replace this with your studio name + address.
+const MAP_QUERY = `${ADDRESS_LINE_1} ${ADDRESS_LINE_2}`;
 // ===============================================
 
 const embedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(
