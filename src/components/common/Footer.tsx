@@ -7,7 +7,8 @@ const INSTAGRAM_HANDLE = "@ponvizha_grand_studio";
 
 /* Developer credit (bottom of the footer) */
 const DEVELOPER_NAME = "JAAZ DIGITAL";
-const DEVELOPER_URL = "https://jaazdigital.com/";
+const DEVELOPER_URL =
+  "https://jaazdigital.com/?utm_source=ponvizha_grand_studio&utm_medium=referral&utm_campaign=client_footer";
 
 /* Logo (same settings as the navbar) */
 const LOGO_SRC = "/images/brand/logo.png";
