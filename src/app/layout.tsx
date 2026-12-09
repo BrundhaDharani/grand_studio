@@ -19,6 +19,11 @@ export const metadata: Metadata = {
   title: "Ponvizha Grand Studio | Wedding Photography",
   description:
     "Wedding, candid and traditional photography by Ponvizha Grand Studio.",
+  icons: {
+    icon: "/images/brand/logo.png",
+    shortcut: "/images/brand/logo.png",
+    apple: "/images/brand/favi icon.jpg",
+  },
 };
 
 export default function RootLayout({
